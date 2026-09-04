@@ -159,7 +159,7 @@ const PROJECTS = [
     year: '2026-2030',
     tag: 'AI Semiconductor',
     ongoing: true,
-    sponsor: '한국연구재단 (NRF)',
+    sponsor: '정보통신기획평가원 (IITP)',
     image: 'assets/Projects/proj-26-02.png',
     desc: '학부와 석사 과정을 통합하여 현장에 즉시 투입 가능한 인공지능 반도체 고급 인재 양성 프로그램.'
   },
@@ -169,7 +169,7 @@ const PROJECTS = [
     year: '2026-2029',
     tag: 'Immersive Media',
     ongoing: true,
-    sponsor: '정보통신기획평가원 (IITP)',
+    sponsor: '한국연구재단 (NRF)',
     image: 'assets/Projects/proj-26-01.png',
     desc: '라이트필드 디스플레이를 위한 대규모/대용량 라이트필드 데이터의 실시간 고정밀-고효율-고속 라이트필드 처리 프레임워크 개발.'
   },
@@ -254,7 +254,7 @@ const PUBLICATIONS = [
   {
     id: 'intl-journal-25-03',
     category: 'intl-journal',
-    title: 'Scalable Neural Light Field with Layer Add-ons of Multi-Layer Perceptron',
+    title: 'Pseudo-and Reordered Sub-Aperture Image Formats for Light Field Residual Compression',
     authors: 'Hyunmin Jung',
     venue: 'IEEE Multimedia (Vol.33, No.1)',
     month: 'Oct.', 
