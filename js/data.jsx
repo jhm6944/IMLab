@@ -1121,7 +1121,7 @@ const PUBLICATIONS = [
 
 // Which publication IDs to feature on the Home page (in order shown).
 // Curated manually — not "latest". Edit here to change the Home highlights.
-const PUBLICATIONS_HOME_FEATURED = ['intl-conf-26-01', 'intl-journal-26-01', 'intl-journal-25-03'];
+const PUBLICATIONS_HOME_FEATURED = ['intl-conf-26-02','intl-conf-26-01', 'intl-journal-26-01'];
 
 // Human-readable labels for the 5 publication categories.
 const PUB_CATEGORIES = [
