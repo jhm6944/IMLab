@@ -29,6 +29,14 @@ const LAB_INFO = {
 // ─── NEWS (bilingual titles allowed) ─────────────────────
 const NEWS = [
   {
+    date: '2026.12.05',
+    tag: ['Publication'],
+    title: 'Paper accepted to ACCV 2026',
+    titleKo: '양서준 석사과정 연구원의 논문이 ACCV 2026에 채택되었습니다',
+    excerpt: '양서준 연구원(M.S.)의 뉴럴라이드필드의 실시간 스트리밍 관련논문 "RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations"이 컴퓨터 비전 분야의 아시아 대표 국제 학술대회인 ACCV 2026에 최종 채택되었습니다.',
+    image: 'assets/News/ACCV_2026.png' 
+  }, 
+  {
     date: '2026.06.20',
     tag: ['Publication'],
     title: 'Paper accepted to ECCV 2026',
@@ -240,6 +248,18 @@ const PROJECTS = [
 // Optional links: paper (PDF / DOI / arXiv), code (GitHub), project (project page).
 const PUBLICATIONS = [
   {
+    id: 'intl-journal-26-02',
+    category: 'intl-journal',
+    title: 'Accelerating Neural Light Fields for Standalone XR via Voxel Grid Optimization and Background Masking',
+    authors: 'Seoryn Lee, Hyunmin Jung',
+    venue: 'IEICE Electronics Express (Vol.23, No.15)',
+    month: 'July', 
+    year: '2026',
+    paper: 'https://doi.org/10.1587/elex.23.20260337',
+    // code: 'https://github.com/GSKIM13/CONXA/',
+    image: 'assets/Publications/intl-journal-26-02.png'
+  },
+  {
     id: 'intl-journal-26-01',
     category: 'intl-journal',
     title: 'CONXA: A CONvnext and CROSS-attention combination network for Semantic Edge Detection',
@@ -360,6 +380,18 @@ const PUBLICATIONS = [
     year: '2019',
     paper: 'https://doi.org/10.1109/LCA.2019.2929393',
     image: ''
+  },
+  {
+    id: 'intl-conf-26-02',
+    category: 'intl-conference',
+    title: 'RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations',
+    authors: 'Seojun Yang, Hyunmin Jung',
+    venue: 'Asian Conference on Computer Vision (ACCV)',
+    month: 'Dec.', 
+    year: '2026',
+    // paper: '10.1109/ICCE63647.2025.10929914',
+    // code: 'https://github.com/Ingyu-Jeong/EGGS',
+    image: 'assets/Publications/intl-conf-26-02.png'
   },
   {
     id: 'intl-conf-26-01',
@@ -509,6 +541,66 @@ const PUBLICATIONS = [
     year: '2024',
     paper: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11933328',
     image: 'assets/Publications/domestic-journal-24-01.png'
+  },
+  {
+    id: 'domestic-conf-26-09',
+    category: 'domestic-conference',
+    title: '동적 3D 장면의 효율적인 재구성을 위한 3D 가우시안 위치 및 쿼터니언 보간 방법',
+    authors: '김도연, 정현민',
+    venue: '대한전자공학회 2026 추계학술대회',
+    month: 'Nov.', 
+    day: '28',
+    year: '2026',
+    paper: '',
+    image: ''
+  },
+  {
+    id: 'domestic-conf-26-08',
+    category: 'domestic-conference',
+    title: 'Mini-Splatting2의 파라미터 조절 및 학습 연장을 통한 3D 가우시안 경량화 분석',
+    authors: '김선우, 정현민',
+    venue: '대한전자공학회 2026 추계학술대회',
+    month: 'Nov.', 
+    day: '28',
+    year: '2026',
+    paper: '',
+    image: ''
+  },
+  {
+    id: 'domestic-conf-26-07',
+    category: 'domestic-conference',
+    title: 'Variable MPI 기반의 단일 이미지 다중 시점 영상 생성과 Looking Glass GO를 통한 디스플레이 적용 연구',
+    authors: '권준용, 정현민',
+    venue: '대한전자공학회 2026 추계학술대회',
+    month: 'Nov.', 
+    day: '28',
+    year: '2026',
+    paper: '',
+    image: ''
+  },
+  {
+    id: 'domestic-conf-26-06',
+    category: 'domestic-conference',
+    title: '다중 출력 로지스틱 회귀와 RES 지표를 이용한 sEMG 기반 개별 손가락 활성 상태 분류',
+    authors: '정주헌, 정현민',
+    venue: '한국방송미디어공학회 2026 추계학술대회',
+    month: 'Nov.', 
+    day: '20',
+    year: '2026',
+    paper: '',
+    image: ''
+  },
+  {
+    id: 'domestic-conf-26-05',
+    category: 'domestic-conference',
+    title: 'LLM과 3D 생성형 AI를 활용한 음성 기반 3D 객체 생성 및 메타 퀘스트 3 See-Through 환경 증강 구현',
+    authors: '김만휘, 정현민',
+    venue: '한국방송미디어공학회 2026 추계학술대회',
+    month: 'Nov.', 
+    day: '20',
+    year: '2026',
+    paper: '',
+    image: ''
   },
   {
     id: 'domestic-conf-26-04',
