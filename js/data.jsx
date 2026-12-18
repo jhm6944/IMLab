@@ -11,7 +11,7 @@ const LAB_INFO = {
   shortEn: 'IMMEDIA',
   affiliation: '서울과학기술대학교',
   affiliationEn: 'Seoul National University of Science and Technology',
-  department: '스마트ICT융합공학과',
+  department: 'ICT융합공학과',
   departmentEn: 'Dept. of ICT Convergence Engineering',
   advisor: '정현민',
   advisorEn: 'Hyunmin Jung',
@@ -33,7 +33,7 @@ const NEWS = [
     tag: ['Publication'],
     title: 'Paper accepted to ACCV 2026',
     titleKo: '양서준 석사과정 연구원의 논문이 ACCV 2026에 채택되었습니다',
-    excerpt: '양서준 연구원(M.S.)의 뉴럴라이드필드의 실시간 스트리밍 관련논문 "RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations"이 컴퓨터 비전 분야의 아시아 대표 국제 학술대회인 ACCV 2026에 최종 채택되었습니다.',
+    excerpt: '양서준 연구원(M.S.)의 뉴럴라이트필드 실시간 스트리밍 관련 논문 "RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations"이 컴퓨터 비전 분야의 아시아 대표 국제 학술대회인 ACCV 2026에 최종 채택되었습니다.',
     image: 'assets/News/ACCV_2026.png' 
   }, 
   {
@@ -276,9 +276,9 @@ const PUBLICATIONS = [
     category: 'intl-journal',
     title: 'Pseudo-and Reordered Sub-Aperture Image Formats for Light Field Residual Compression',
     authors: 'Hyunmin Jung',
-    venue: 'IEEE Multimedia (Vol.33, No.1)',
-    month: 'Oct.', 
-    year: '2025',
+    venue: 'IEEE MultiMedia, vol. 33, no. 1, pp. 107–117',
+    month: 'Jan.–Mar.',
+    year: '2026',
     paper: 'https://doi.org/10.1109/MMUL.2025.3615162',
     image: 'assets/Publications/intl-journal-25-03.png'
   },
@@ -286,7 +286,7 @@ const PUBLICATIONS = [
     id: 'intl-journal-25-02',
     category: 'intl-journal',
     title: 'Scalable Neural Light Field with Layer Add-ons of Multi-Layer Perceptron',
-    authors: 'InGyu Jeong, Hyunmin Jung',
+    authors: 'Ingyu Jeong, Hyunmin Jung',
     venue: 'IEEE Multimedia (Vol.32, No.3)',
     month: 'June', 
     year: '2025',
@@ -297,7 +297,7 @@ const PUBLICATIONS = [
     id: 'intl-journal-25-01',
     category: 'intl-journal',
     title: 'Neural light fields with N-dimensional voxel grids: a performance evaluation across voxel grid dimension',
-    authors: 'InGyu Jeong, Hyunmin Jung',
+    authors: 'Ingyu Jeong, Hyunmin Jung',
     venue: 'IEICE Electronics Express (Vol.22, No.9)',
     month: 'May', 
     year: '2025',
@@ -389,19 +389,19 @@ const PUBLICATIONS = [
     venue: 'Asian Conference on Computer Vision (ACCV)',
     month: 'Dec.', 
     year: '2026',
-    // paper: '10.1109/ICCE63647.2025.10929914',
-    // code: 'https://github.com/Ingyu-Jeong/EGGS',
+    paper: 'https://yseojun.github.io/rt-nelf/paper.pdf',
+    project: 'https://yseojun.github.io/rt-nelf/',
     image: 'assets/Publications/intl-conf-26-02.png'
   },
   {
     id: 'intl-conf-26-01',
     category: 'intl-conference',
     title: 'EGGS: Explicitly Granular 3D Gaussian Splatting via Luma-Aware and Volume-Preserving Attribute Factorization',
-    authors: 'InGyu Jeong, Hyunmin Jung',
+    authors: 'Ingyu Jeong, Hyunmin Jung',
     venue: 'European Conference on Computer Vision (ECCV)',
     month: 'Sep.', 
     year: '2026',
-    // paper: '10.1109/ICCE63647.2025.10929914',
+    paper: 'https://doi.org/10.1007/978-3-032-37595-7_28',
     code: 'https://github.com/Ingyu-Jeong/EGGS',
     image: 'assets/Publications/intl-conf-26-01.png'
   },
@@ -453,9 +453,9 @@ const PUBLICATIONS = [
   {
     id: 'intl-conf-22-02',
     category: 'intl-conference',
-    title: 'Rendering for 3D Light Field compsed of 360-degree Images',
+    title: 'Rendering for 3D Light Field Composed of 360-degree Images',
     authors: 'Du Yeol Lee, Hyunmin Jung, Chae Eun Rhee',
-    venue: 'International Technical Conference on Circuit/Systems, Computers and Communications (ICT-CSCC)',
+    venue: 'International Technical Conference on Circuit/Systems, Computers and Communications (ITC-CSCC)',
     month: 'July', 
     year: '2022',
     paper: 'https://doi.org/10.1109/ITC-CSCC55581.2022.9895012',
@@ -486,7 +486,7 @@ const PUBLICATIONS = [
   {
     id: 'intl-conf-15-01',
     category: 'intl-conference',
-    title: 'Coding efficiency of the context-based arithmetic coding engine of AVS 2.0 inn the HEVC encoder',
+    title: 'Coding efficiency of the context-based arithmetic coding engine of AVS 2.0 in the HEVC encoder',
     authors: 'Hyunmin Jung, Soonwoo Choi, Soo-Ik Chae',
     venue: 'IEEE International Conference on Consumer Electronics (ICCE)',
     month: 'Jan.', 
@@ -785,7 +785,7 @@ const PUBLICATIONS = [
   {
     id: 'domestic-conf-25-05',
     category: 'domestic-conference',
-    title: '다차원 복셀 그리드 조합을 이용한 메모리 효율 성 이 높 은 실시간 뉴럴 라이트 필드 렌더링',
+    title: '다차원 복셀 그리드 조합을 이용한 메모리 효율성이 높은 실시간 뉴럴 라이트 필드 렌더링',
     authors: '정인규, 정현민',
     venue: '한국방송미디어공학회 2025 하계학술대회',
     month: 'June', 
@@ -1064,9 +1064,10 @@ const PUBLICATIONS = [
     category: 'patent',
     title: 'Method of encoding/decoding dynamic mesh and recording medium storing method of encoding/decoding dynamic mesh',
     authors: 'Da Yun NAM, Seong Yong Lim, Hyun Cheol Kim, Chae Eun Rhee, Yong Wook SEO, Hyunmin Jung',
-    venue: '출원 미국 US20260120325A1',
-    month: 'June', 
-    day: '10',
+    venue: '미국 출원 US19/003,787',
+    month: 'Dec.',
+    day: '27',
+    dateText: '출원일 2024.12.27',
     year: '2024',
     image: ''
   },
@@ -1135,7 +1136,7 @@ const PUB_CATEGORIES = [
 // ─── MEMBERS ───────────────────────────────────────────
 // `interests` replaces the "0-year" placeholder for junior students.
 const MEMBERS = [
-  { name: '정현민', nameEn: 'Hyunmin Jung', role: 'Principal Investigator', title: 'Associate Professor · Ph.D.', initial: 'H. Jung', image: 'assets/Members/H.Jung.jpg', interests: ['3D Vision', 'Neural Rendering', 'Immersive Media'] },
+  { name: '정현민', nameEn: 'Hyunmin Jung', role: 'Principal Investigator', title: 'Assistant Professor · Ph.D.', initial: 'H. Jung', image: 'assets/Members/H.Jung.jpg', interests: ['3D Vision', 'Neural Rendering', 'Immersive Media'] },
   { name: '황우섭', nameEn: 'Woo Seob Hwang', role: 'Ph.D. Student', initial: 'W. Hwang',
     interests: ['Implicit Neural Representation', 'Neural Light Field'] },
   { name: '양서준', nameEn: 'Seojun Yang', role: 'M.S. Student', initial: 'S. Yang',
@@ -1156,7 +1157,7 @@ const MEMBERS = [
     interests: ['Implicit Neural Representation', 'Neural Light Field'] },
   { name: '김도연', nameEn: 'Doyeon Kim', role: 'B.S. Student', initial: 'D. Kim',
     interests: ['3D/4D Gaussian Splatting', 'GS Compression'] },
-  { name: '김선우', nameEn: 'Sun Woo KIM', role: 'B.S. Student', initial: 'S. KIM',
+  { name: '김선우', nameEn: 'Sun Woo Kim', role: 'B.S. Student', initial: 'S. Kim',
     interests: ['Gaussian Splatting', 'ProCam', 'Projection Mapping'] }
 ];
 

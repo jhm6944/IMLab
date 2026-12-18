@@ -14,6 +14,13 @@ function PublicationsPage() {
     items: pubs.filter(p => p.category === c.key)
   }));
 
+  const selectedDetails = {
+    'intl-conf-26-01': { summary: '3D 가우시안의 속성을 분해해 효율적으로 표현하는 3D Gaussian Splatting 연구입니다.', note: '정인규 석사과정 · 제1저자', venue: 'ECCV' },
+    'intl-conf-26-02': { summary: '뉴럴라이트필드 표현을 영상 코덱과 연결해, 동적 장면을 실시간으로 전송하고 자유시점으로 렌더링하는 연구입니다.', note: '양서준 석사과정 · 제1저자', venue: 'ACCV' },
+    'intl-journal-26-01': { summary: 'ConvNeXt와 교차 어텐션을 결합해 영상 속 경계의 의미를 구분하는 시맨틱 에지 검출 연구입니다.', venue: 'Image and Vision Computing' }
+  };
+  const selectedPubs = (window.PUBLICATIONS_HOME_FEATURED || []).map(id => pubs.find(p => p.id === id)).filter(Boolean);
+
   // Track which category section is currently in view for the jump-nav.
   const [activeCat, setActiveCat] = pp_useState(cats[0]?.key || '');
 
@@ -60,6 +67,31 @@ function PublicationsPage() {
   return (
     <div>
       <style>{`
+        .pp-selected { padding-top: 32px; padding-bottom: 48px; }
+        .pp-selected-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .pp-selected-head h2 { font-family: 'Fraunces', serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 400; line-height: 1.15; margin: 0; }
+        .pp-selected-head p { margin: 0; color: var(--muted); font-size: 14px; }
+        .pp-selected-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .pp-selected-card { min-width: 0; border: 1px solid rgba(22,23,27,0.15); border-radius: 3px; display: flex; flex-direction: column; overflow: hidden; }
+        .pp-selected-image { display: flex; align-items: center; background: #fff; height: 220px; padding: 12px; border-bottom: 1px solid rgba(22,23,27,0.1); }
+        .pp-selected-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .pp-selected-body { padding: 22px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
+        .pp-selected-venue { color: var(--accent); font-size: 12px; font-weight: 500; }
+        .pp-selected-body h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+        .pp-selected-authors { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+        .pp-selected-note { margin: 0; color: var(--accent); font-size: 12px; line-height: 1.6; }
+        .pp-selected-summary { margin: 0; font-size: 14px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+        .pp-selected-links { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+        @media (max-width: 1000px) {
+          .pp-selected-grid { gap: 16px; }
+          .pp-selected-body { padding: 18px; }
+        }
+        @media (max-width: 820px) {
+          .pp-selected-grid { grid-template-columns: 1fr; }
+          .pp-selected-image { height: 230px; }
+          .pp-selected { padding-bottom: 28px; }
+        }
+
         /* Anchor jump-nav — sits just below the page header, sticky */
         .pp-jump {
           position: sticky;
@@ -302,6 +334,33 @@ function PublicationsPage() {
         </div>
       </section>
 
+      <section className="im-section pp-selected" data-screen-label="Selected Publications">
+        <div className="pp-selected-head">
+          <h2>Selected <em>publications</em></h2>
+        </div>
+        <div className="pp-selected-grid">
+          {selectedPubs.map(p => {
+            const detail = selectedDetails[p.id] || {};
+            const links = [['Paper', p.paper], ['Code', p.code], ['Project', p.project], ['Demo', p.demo]].filter(([, href]) => href);
+            return (
+              <article className="pp-selected-card" key={p.id}>
+                <div className="pp-selected-image"><img src={p.image} alt={`${detail.venue || p.venue} 논문의 연구 개요`} /></div>
+                <div className="pp-selected-body">
+                  <div className="pp-selected-venue">{detail.venue || p.venue} · {p.year}</div>
+                  <h3>{p.title}</h3>
+                  <p className="pp-selected-authors">{p.authors}</p>
+                  {detail.note && <p className="pp-selected-note">{detail.note}</p>}
+                  {detail.summary && <p className="pp-selected-summary">{detail.summary}</p>}
+                  <div className="pp-selected-links">
+                    {links.map(([label, href]) => <a key={label} className="pp-link" href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Category jump-nav */}
       <section className="im-section" data-screen-label="Category Nav">
         <div className="pp-jump">
@@ -370,9 +429,11 @@ function PublicationsPage() {
                     <span className="pp-ref-title">{p.title}</span>
                     <em className="pp-ref-venue">{p.venue}</em>
                     <span className="pp-ref-tail">
-                      {p.month ? `, ${p.month}` : ''}
-                      {p.day ? ` ${p.day}` : ''}
-                      {`, ${p.year}.`}
+                      {p.dateText ? ` · ${p.dateText}` : <>
+                        {p.month ? `, ${p.month}` : ''}
+                        {p.day ? ` ${p.day}` : ''}
+                        {`, ${p.year}.`}
+                      </>}
                   </span>
                     {p.tag && (
                       <span className={`pp-ref-badge ${p.tag === 'highlight' ? 'hl' : ''}`}>
@@ -381,6 +442,11 @@ function PublicationsPage() {
                     )}
                   </div>
                   <div className="pp-links">
+                    {p.project && (
+                      <a className="pp-link" href={p.project} target="_blank" rel="noopener noreferrer">
+                        Project ↗
+                      </a>
+                    )}
                     {/* Paper 링크가 있을 때만 버튼 표시 */}
                     {p.paper && (
                       <a

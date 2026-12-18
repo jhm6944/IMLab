@@ -7,6 +7,7 @@ function MembersPage() {
   const members = window.MEMBERS || [];
   const info = window.LAB_INFO;
   const pi = members[0];
+  const profileSource = 'https://icte.seoultech.ac.kr/intro/prof/faculty?menu=78329&profidx=02669&togo=list';
   const rest = members.slice(1);
   // Graduate Students: role이 'B.S. Student'가 아닌 학생들
   const grads = rest.filter(m => m.role !== 'B.S. Student');
@@ -17,6 +18,7 @@ function MembersPage() {
     <div>
       <style>{`
         .mp-pi {
+          align-items: start;
           padding: 32px 0 48px;
           display: grid; 
           grid-template-columns: 220px 1fr; /* 너비를 320px에서 220px로 대폭 축소 */
@@ -44,6 +46,18 @@ function MembersPage() {
         .mp-pi-fields { display: grid; grid-template-columns: 120px 1fr; gap: 12px 24px; padding-top: 20px; border-top: 1px solid rgba(22,23,27,0.15); font-size: 13.5px; }
         .mp-pi-fields dt { color: var(--muted); }
         .mp-pi-fields dd { margin: 0; }
+        .mp-profile-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+        .mp-profile-links a { padding: 8px 13px; border: 1px solid rgba(22,23,27,0.2); border-radius: 2px; font-size: 13px; }
+        .mp-profile-links a:hover { background: var(--ink); color: var(--paper); }
+        .mp-pi-meta { grid-column: 1 / -1; min-width: 0; }
+        .mp-profile-education { padding-top: 24px; border-top: 1px solid rgba(22,23,27,0.15); }
+        .mp-profile-education h3 { font-family: 'Fraunces', serif; font-size: 23px; font-weight: 400; margin: 0 0 16px; }
+        .mp-profile-list { list-style: none; margin: 0; padding: 0; }
+        .mp-profile-list li { font-size: 13.5px; line-height: 1.8; margin-bottom: 8px; overflow-wrap: anywhere; }
+        .mp-profile-date { color: var(--muted); margin-right: 12px; }
+        @media (max-width: 560px) {
+          .mp-pi-fields { grid-template-columns: 90px minmax(0, 1fr); gap: 12px 16px; overflow-wrap: anywhere; }
+        }
 
         /* Photoless student cards */
         .mp-students-grid {
@@ -149,16 +163,30 @@ function MembersPage() {
             <h2>{pi.nameEn}</h2>
             <div className="en">{pi.name}</div>
             <p>
-              Associate Professor at {info.affiliationEn}, {info.departmentEn}.
+              Assistant Professor at {info.affiliationEn}, {info.departmentEn}.
               Research on 3D computer vision, neural rendering, and immersive
               media. Leads the Immersive Media Lab (IMMEDIA).
             </p>
+          </div>
+          <div className="mp-pi-meta">
             <dl className="mp-pi-fields">
               <dt className="im-mono">Position</dt><dd>{pi.title}</dd>
               <dt className="im-mono">Department</dt><dd>{info.departmentEn}</dd>
               <dt className="im-mono">Email</dt><dd>{info.email}</dd>
               <dt className="im-mono">Office</dt><dd>{info.office}</dd>
             </dl>
+            <div className="mp-profile-links">
+              <a href="https://scholar.google.com/citations?user=Mjue0BkAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              <a href={profileSource} target="_blank" rel="noopener noreferrer">Faculty Profile ↗</a>
+            </div>
+            <div className="mp-profile-education">
+              <h3>Education</h3>
+              <ul className="mp-profile-list">
+                <li><span className="mp-profile-date">2020.08</span>Ph.D., Electrical and Computer Engineering, Seoul National University</li>
+                <li><span className="mp-profile-date">2016.02</span>M.S., Electrical and Computer Engineering, Seoul National University</li>
+                <li><span className="mp-profile-date">2014.02</span>B.S., Electronics &amp; Radio Engineering, Kyung Hee University</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

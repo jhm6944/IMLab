@@ -5,7 +5,6 @@
 const { useState: hm_useState } = React;
 
 function Home() {
-  const info = window.LAB_INFO;
   const news = (window.NEWS || []).slice(0, 3);
 
   // Publications on Home = curated list (not automatically the latest).
@@ -14,6 +13,49 @@ function Home() {
     .map(id => (window.PUBLICATIONS || []).find(p => p.id === id))
     .filter(Boolean);
 
+  const researchAreas = [
+    {
+      title: '컴퓨터 비전 및 3D/4D 공간 표현',
+      titleEn: 'Computer Vision & 3D/4D Representation',
+      description: '사진과 영상에서 장면의 구조를 이해하고 넓은 공간을 정밀하게 재구성합니다. 이를 다양한 위치와 방향에서 자유롭게 탐색하는 기술과 움직이는 장면의 4D 공간 표현을 연구합니다.',
+      topics: ['3D/4D 재구성', '자유시점 합성', 'NeRF', 'Gaussian Splatting'],
+      images: [
+        { src: 'assets/Research/showroom-view-01.gif', alt: '자동차 전시장의 긴 통로에서 시점을 이동하며 양쪽 전시 구역을 둘러보는 모습' },
+        { src: 'assets/Research/showroom-view-02.gif', alt: '자동차 전시장의 다른 구역으로 시점을 이동하며 연결된 넓은 공간을 둘러보는 모습' }
+      ],
+      caption: '연구 시연 · 뉴럴라이트필드 기반 공간 재구성 및 자유시점으로 둘러보는 모습'
+    },
+    {
+      title: '생성형 AI 및 미디어 처리',
+      titleEn: 'Generative AI & Media Processing',
+      description: 'AI로 이미지·영상·3D 콘텐츠를 생성하고 사용자의 의도에 맞게 편집·변환합니다. 손상되거나 흐릿한 영상을 복원하고 해상도와 화질을 높이는 지능형 미디어 처리 기술을 연구합니다.',
+      topics: ['생성형 AI', '미디어 편집', '영상 복원', '프로젝터·증강현실'],
+      image: 'assets/Research/snapsar-generative-media.gif',
+      caption: '연구 시연 · SnapSAR — 프로젝터로 실제 물체 표면에 다양한 콘텐츠를 투사하는 모습',
+      imageAlt: '프로젝터로 실제 상자 표면에 콘텐츠를 투사하여 수족관 등으로 변화시키는 SnapSAR 시연'
+    },
+    {
+      title: '미디어 압축 및 전송',
+      titleEn: 'Media Compression & Streaming',
+      description: '영상과 3D 장면의 시각적 품질을 유지하면서 데이터 용량과 전송 부담을 줄입니다. 고품질 미디어를 다양한 기기에서 빠르게 재생하기 위한 AI 기반 압축과 실시간 스트리밍 기술을 연구합니다.',
+      topics: ['영상·3D 코덱', 'AI 기반 압축', '신경망 표현 압축', '스트리밍'],
+      image: 'assets/Research/acmmm-compression-flow.gif',
+      fitImage: true,
+      caption: '압축 과정 시각화 · 라이트필드 압축 (ACM Multimedia)',
+      imageAlt: 'ACM Multimedia 논문의 Overview 위에서 선택 시점 압축, 시점 합성, 잔차 계산, 재배열, 압축 출력 단계가 차례로 강조되고 점이 이동하는 애니메이션'
+    },
+    {
+      title: 'XR 및 차세대 디스플레이',
+      titleEn: 'XR & Next-Generation Displays',
+      description: '가상 공간을 자유롭게 탐색하고 현실에 디지털 콘텐츠를 더하는 XR 기술을 연구합니다. 라이트필드 등 차세대 디스플레이를 위한 실감형 렌더링과 사용자 움직임에 반응하는 상호작용을 다룹니다.',
+      topics: ['AR · VR', '공간 컴퓨팅', '상호작용', '라이트필드 디스플레이'],
+      image: 'assets/Research/xr-sequential-demo.gif',
+      fitImage: true,
+      imageAlt: 'VR 헤드셋과 컨트롤러 사용 모습에 이어 사용자 시점의 전시장 탐색 화면을 순서대로 보여주는 시연',
+      caption: '연구 시연 · VR 기기 사용 모습 → 사용자 시점의 가상 전시장 탐색'
+    }
+  ];
+
   // Ongoing research: pick the first 3 in equal-size cells.
   const projects = (window.PROJECTS || []).slice(0, 3);
 
@@ -21,7 +63,7 @@ function Home() {
   //   0: "The Room" — inside-of-a-box point cloud, references our capture rigs
   //   1: "IM Monogram" — our lab mark rendered as a point cloud (per user request)
   const CONTENTS = [
-    { key: 'room',  label: 'FIG.01 — Point Cloud · Capture Volume', style: 'points', caption: 'A room reconstructed as a sparse point cloud — our capture volume.' },
+    { key: 'room',  label: 'FIG.01 — Point Cloud · Interactive Demo', style: 'points', caption: 'A procedurally generated point cloud illustrating a room-like space.' },
     { key: 'logo',  label: 'FIG.02 — 3D Gaussian Splatting', style: 'logo', caption: 'High-fidelity neural rendering of our laboratory space.' }
   ];
   const [contentIdx, setContentIdx] = hm_useState(0);
@@ -32,19 +74,10 @@ function Home() {
       <style>{`
         /* HERO */
         .hm-hero { padding: 56px 0 72px; }
-        .hm-issue-line {
-          padding-bottom: 14px; margin-bottom: 40px;
-          border-bottom: 1px solid var(--ink);
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
-          display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-          color: var(--muted);
+        .hm-hero-grid {
+          display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: stretch;
+          min-height: 340px;
         }
-        .hm-issue-line .right { color: var(--ink); }
-        .hm-hero-grid { 
-          display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: stretch; 
-          height: 340px; 
-        }        
         .hm-hero-copy { display: flex; flex-direction: column; justify-content: center; }
         .hm-hero-title {
           font-family: 'Fraunces', serif; font-weight: 400;
@@ -52,8 +85,9 @@ function Home() {
           margin: 0 0 28px;
         }
         .hm-hero-title em { font-style: italic; font-weight: 300; color: var(--accent); }
-        .hm-hero-lead { font-size: 16.5px; line-height: 1.6; color: var(--ink); max-width: 46ch; margin: 0 0 28px; }
+        .hm-hero-lead { font-size: 16.5px; line-height: 1.6; color: var(--ink); margin: 0 0 28px; word-break: keep-all; }
         .hm-hero-meta { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        #research-areas { scroll-margin-top: 150px; }
 
         /* Interactive contents viewer */
         .hm-hero-3d {
@@ -61,7 +95,7 @@ function Home() {
           background: linear-gradient(180deg, #10121a 0%, #050810 100%);
           border-radius: 4px;
           overflow: hidden;
-          height: 340px; /* 100% 대신 명시적으로 340px 고정 */
+          height: auto;
           min-height: 340px; /* 처음부터 무조건 340px로 렌더링되게 강제 */
         }
         .hm-hero-3d-label {
@@ -104,7 +138,7 @@ function Home() {
           color: rgba(246,244,239,0.55);
         }
 
-        /* SNAPSHOT BAR */  
+        /* SNAPSHOT BAR */
         /*
         .hm-snapshot {
           display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
@@ -142,16 +176,16 @@ function Home() {
           transition: border-color 0.2s, transform 0.3s;
         }
         .hm-pub-card:hover { border-color: rgba(22,23,27,0.35); transform: translateY(-2px); }
-        .hm-pub-thumb { 
+        .hm-pub-thumb {
           aspect-ratio: 16/10; overflow: hidden; position: relative;
           background: #ffffff;
           display: flex; align-items: center; justify-content: center;
           border-bottom: 1px solid rgba(22,23,27,0.05); /* 카드 내용과 분리선 역할 */
         }
-        .hm-pub-thumb img { 
-          width: 100%; height: 100%; 
-          object-fit: contain; 
-          filter: saturate(1) brightness(1); transition: transform 0.6s; 
+        .hm-pub-thumb img {
+          width: 100%; height: 100%;
+          object-fit: contain;
+          filter: saturate(1) brightness(1); transition: transform 0.6s;
         }
         .hm-pub-card:hover .hm-pub-thumb img { transform: scale(1.04); filter: saturate(1) brightness(1); }
         .hm-pub-badge {
@@ -168,125 +202,58 @@ function Home() {
         .hm-pub-title { font-family: 'Fraunces', serif; font-size: 18px; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 6px; font-weight: 400; }
         .hm-pub-authors { font-size: 12.5px; color: var(--muted); }
 
-        /* Recruit banner */
-        .hm-recruit {
-          margin: 96px 0 20px;
-          display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px;
-          padding: 44px 48px;
-          background: var(--ink);
-          color: var(--paper);
-          border-radius: 3px;
-          position: relative;
-          overflow: hidden;
-        }
-        .hm-recruit::before {
-          content: ''; position: absolute; right: -40px; top: -80px;
-          width: 320px; height: 320px;
-          background: radial-gradient(circle, rgba(74,127,188,0.35) 0%, transparent 65%);
-          pointer-events: none;
-        }
-        .hm-recruit-mono { color: rgba(246,244,239,0.55); margin-bottom: 16px; }
-        .hm-recruit-title { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
-        .hm-recruit-title em { font-style: italic; color: #a9c5ea; font-weight: 300; }
-        .hm-recruit-lead { color: rgba(246,244,239,0.75); font-size: 15px; line-height: 1.6; margin: 0 0 20px; max-width: 55ch; }
-        .hm-recruit-cta {
-          display: inline-flex; align-items: center; gap: 10px;
-          padding: 12px 20px; background: var(--paper); color: var(--ink); text-decoration: none;
-          border-radius: 2px; font-size: 13px;
-        }
-        .hm-recruit-cta:hover { background: #fff; }
-        .hm-recruit-right { display: flex; flex-direction: column; justify-content: center; gap: 12px; position: relative; z-index: 1; }
-        .hm-recruit-item {
-          display: grid; grid-template-columns: 20px 1fr;
-          gap: 12px; align-items: flex-start;
-          padding: 12px 0; border-top: 1px solid rgba(246,244,239,0.15);
-          font-size: 13.5px;
-        }
-        .hm-recruit-item:first-child { border-top: none; }
-        .hm-recruit-item .num { font-family: 'Fraunces', serif; color: #a9c5ea; }
+        /* Recruitment within the hero introduction */
+        .hm-hero-recruit { margin-bottom: 20px; padding-top: 16px; border-top: 1px solid rgba(27,54,93,0.2); }
+        .hm-hero-recruit-label { color: var(--accent); font-size: 16.5px; line-height: 1.6; font-weight: 600; margin: 0 0 7px; word-break: keep-all; }
+        .hm-hero-recruit p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
 
-        /* About */
-        .hm-about-block { padding: 32px 0 16px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; }
-        .hm-quote { font-family: 'Fraunces', serif; font-size: 30px; font-style: italic; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 12px; font-weight: 300; }
-        .hm-quote-author { color: var(--muted); font-size: 13px; }
-        .hm-keyword-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-        .hm-keyword { padding: 5px 12px; border: 1px solid rgba(22,23,27,0.25); border-radius: 999px; font-size: 12px; }
-        .hm-about-body { font-size: 16px; line-height: 1.7; }
-        .hm-about-cta { margin-top: 24px; display: flex; gap: 16px; }
-
-         /* 👇 Research Areas (연구 분야) 스타일 👇 */
-        .hm-areas-grid { 
-          display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 16px 0 40px; 
+        /* Research areas */
+        .hm-areas-grid {
+          display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px; padding: 16px 0 40px;
         }
         .hm-area-card {
-          padding: 32px 24px;
-          border: 1px solid rgba(22,23,27,0.12);
-          border-radius: 3px;
-          background: var(--paper);
-          transition: transform 0.3s, box-shadow 0.3s;
-          display: flex; flex-direction: column; gap: 16px;
+          padding: 28px; border: 1px solid rgba(22,23,27,0.12);
+          border-radius: 3px; background: var(--paper);
+          display: flex; flex-direction: column; gap: 16px; min-width: 0;
         }
-        .hm-area-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 24px rgba(0,0,0,0.05);
-        }
-        .hm-area-thumb {
-          width: 100%;
-          aspect-ratio: 16/10;
-          border-radius: 2px;
-          background: #111; /* 사진이 꽉 차므로 배경색은 크게 중요하지 않으나, 로딩 시 어두운 톤을 줍니다 */
-          overflow: hidden;
-          margin-bottom: 16px; /* 이미지와 제목 사이 간격을 살짝 넓힘 */
-          position: relative;
-        }
-        .hm-area-thumb img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover; /* 👈 다시 cover로 변경하여 카드를 꽉 채움! */
-          filter: saturate(0.9) brightness(0.95); /* 사진이 너무 튀지 않게 아주 살짝 톤다운 (선택사항) */
-          transition: transform 0.6s;
-        }
-        /* 마우스 올렸을 때 이미지가 살짝 커지는 효과 추가 (선택사항) */
-        .hm-area-card:hover .hm-area-thumb img {
-          transform: scale(1.05);
-          filter: saturate(1) brightness(1);
-        }
-        
+        .hm-area-number { color: var(--accent); }
         .hm-area-title {
-          font-family: 'Fraunces', serif;
-          font-size: 24px; font-weight: 400; letter-spacing: -0.015em;
-          margin: 0; line-height: 1.2;
+          font-size: 23px; font-weight: 500; letter-spacing: -0.025em;
+          margin: 0; line-height: 1.45; word-break: keep-all;
         }
-        .hm-area-desc {
-          font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0;
-        }
+        .hm-area-en { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+        .hm-area-desc { font-size: 14.5px; line-height: 1.85; color: var(--ink); margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+        .hm-area-topics { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 64px; padding: 0; margin: 0; list-style: none; }
+        .hm-area-topics li { padding: 4px 10px; border: 1px solid rgba(27,54,93,0.16); border-radius: 999px; background: rgba(27,54,93,0.035); color: var(--accent); font-size: 12px; line-height: 1.5; }
+        .hm-area-figure { margin: 0; margin-top: auto; padding-top: 8px; }
+        .hm-area-thumb { display: block; background: #fff; border-radius: 2px; overflow: hidden; }
+        .hm-area-thumb img { display: block; width: 100%; height: 200px; object-fit: contain; }
+        .hm-area-thumb img.hm-area-animation { height: 200px; object-fit: cover; object-position: center; }
+        .hm-area-thumb img.hm-area-animation--fit { object-fit: contain; background: #000; }
+        .hm-area-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-radius: 2px; overflow: hidden; }
+        .hm-area-gallery img { display: block; width: 100%; height: 200px; object-fit: cover; }
+        .hm-area-caption { margin-top: 9px; color: var(--muted); font-size: 11.5px; line-height: 1.6; word-break: keep-all; }
 
         @media (max-width: 900px) {
           /* 히어로 섹션 세로로 배치 및 높이 자동화 */
           .hm-hero-grid { grid-template-columns: 1fr; height: auto; gap: 32px; }
           .hm-hero-3d { min-height: 280px; height: 280px; }
-          
+
           /* 모바일 글자 크기 최적화 */
           .hm-hero-title { font-size: clamp(40px, 10vw, 56px); margin-bottom: 20px; }
-          .hm-hero-lead { font-size: 15px; }
+          .hm-hero-lead, .hm-hero-recruit-label, .hm-hero-recruit p { font-size: 15px; }
 
           /* 뉴스, 논문, 연구분야 카드를 모바일에서 1열로 변경 */
           .hm-news-list, .hm-pubs-list, .hm-areas-grid { grid-template-columns: 1fr; gap: 24px; }
-          
-          /* 리크루팅 배너 세로로 배치 */
-          .hm-recruit { grid-template-columns: 1fr; padding: 32px 24px; margin: 48px 0 20px; }
-          .hm-recruit::before { display: none; /* 모바일에서는 둥근 배경 효과 숨김 */ }
-          .hm-recruit-title { font-size: 24px; }
+          .hm-root .im-section-head { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+          .hm-root .im-section-head .im-section-link { margin-left: auto; }
+
         }
       `}</style>
 
       {/* HERO */}
       <section className="im-section hm-hero" data-screen-label="Hero">
-        <div className="hm-issue-line">
-          <span className="right">Immersive Media Lab · IMMEDIA</span>
-          <span>SEOULTECH · {info.departmentEn}</span>
-        </div>
-
         <div className="hm-hero-grid">
           <div className="hm-hero-copy">
             <h1 className="hm-hero-title">
@@ -294,15 +261,22 @@ function Home() {
               <br />meets computation.
             </h1>
             <p className="hm-hero-lead">
-              Focusing on VR/AR/XR, 3D reconstruction, and neural rendering, 
-              we study immersive media at the intersection of human perception 
-              and machine understanding.
+              인공지능, 컴퓨터 비전, 컴퓨터 그래픽스 및 영상처리를 바탕으로 차세대 미디어 기술을 연구합니다.
+              미디어 생성·편집부터 3D/4D 공간 재구성, 압축·전송, 렌더링과 XR까지 연구 영역을 넓혀갑니다.
             </p>
+            <div className="hm-hero-recruit">
+              <div className="hm-hero-recruit-label">대학원생·학부연구생 모집 · 함께 배우고 연구할 동료를 찾습니다.</div>
+              <p>
+                대학원 진학이나 학부연구생 활동이 궁금하다면 편하게 연락해 주세요.
+                함께 배우고 연구하는 데 관심 있는 분들을 환영합니다.
+                방문연구와 공동연구 문의도 환영합니다.
+              </p>
+            </div>
             <div className="hm-hero-meta">
-              <a className="im-cta" href="research.html">
-                Explore research <span>→</span>
+              <a className="im-cta" href="contact.html">
+                연구실 지원·문의 <span>→</span>
               </a>
-              <a className="im-cta-ghost" href="contact.html">Join the lab</a>
+              <a className="im-cta-ghost" href="#research-areas">연구분야 살펴보기 ↓</a>
             </div>
           </div>
 
@@ -315,7 +289,7 @@ function Home() {
             </span>
 
             {/* re-key so hero3d fully remounts on switch */}
-            <Hero3D key={cur.key} style={cur.style} accent="#4a7fbc" bg="transparent" />
+            <Hero3D key={cur.key} style={cur.style} accent="#4a7fbc" bg="transparent" fill />
 
             <div className="hm-hero-3d-caption">{cur.caption}</div>
             <div className="hm-dots-labels">
@@ -335,7 +309,7 @@ function Home() {
         </div>
 
         {/* Snapshot */}
-        {/* 
+        {/*
         <div className="hm-snapshot">
           <div className="hm-snap-cell">
             <div className="hm-snap-label im-mono">Latest Venue</div>
@@ -362,7 +336,7 @@ function Home() {
         <div className="im-section-head">
           <span className="im-mono im-section-mono">§ 01 — UPDATES</span>
           <h2 className="im-section-title">Latest <em>news</em></h2>
-          <a className="im-section-link" href="news.html">All news →</a>
+          <a className="im-section-link" href="news.html">소식 전체 보기 →</a>
         </div>
         <div className="hm-news-list">
           {news.map((n, i) => (
@@ -374,7 +348,7 @@ function Home() {
                     <span key={tidx} className="im-mono hm-news-tag">{t}</span>
                   ))}
                 </div>
-              <h3 className="hm-news-title">{n.title}</h3>
+              <h3 className="hm-news-title">{n.titleKo || n.title}</h3>
               <p className="hm-news-excerpt">{n.excerpt}</p>
             </a>
           ))}
@@ -386,7 +360,7 @@ function Home() {
         <div className="im-section-head">
           <span className="im-mono im-section-mono">§ 02 — Featured Publications</span>
           <h2 className="im-section-title">Latest <em>papers</em></h2>
-          <a className="im-section-link" href="publications.html">All publications →</a>
+          <a className="im-section-link" href="publications.html">전체 연구성과 보기 →</a>
         </div>
         <div className="hm-pubs-list">
           {pubs.map((p, i) => (
@@ -411,104 +385,57 @@ function Home() {
       </section>
 
       {/* Research Areas (연구 분야) */}
-      <section className="im-section" data-screen-label="Research Areas">
+      <section className="im-section" id="research-areas" data-screen-label="Research Areas">
         <div className="im-section-head">
           <div className="im-mono im-section-mono">§ 03 — FOCUS</div>
           <h2 className="im-section-title">Research <em> areas</em></h2>
-          <a className="im-section-link" href="research.html">View projects →</a>
+          <a className="im-section-link" href="research.html">연구과제 살펴보기 →</a>
         </div>
-        
+
         <div className="hm-areas-grid">
-          
-          {/* 주제 1: 3D 재구성 & 비전 */}
-          <div className="hm-area-card">
-            {/* 👇 수정된 부분 👇 */}
-            <div className="hm-area-thumb">
-              <img src="assets/project-slam.jpg" alt="3D Vision & Reconstruction" />
-            </div>
-            <h3 className="hm-area-title">3D Vision &<br/>Reconstruction</h3>
-            <p className="hm-area-desc">
-              단일/다중 카메라 및 360도 영상을 활용하여 물리적 세계를 정밀하게 디지털 공간으로 복제하고 재구성하는 기술을 연구합니다.
-            </p>
-          </div>
-
-          {/* 주제 2: 뉴럴 렌더링 */}
-          <div className="hm-area-card">
-            {/* 👇 수정된 부분 👇 */}
-            <div className="hm-area-thumb">
-              <img src="assets/project-gaussian.jpg" alt="Neural Rendering & Light Fields" />
-            </div>
-            <h3 className="hm-area-title">Neural Rendering &<br/>Light Fields</h3>
-            <p className="hm-area-desc">
-              NeRF, Gaussian Splatting 등 최신 AI 기술을 결합하여 시공간을 초월한 고품질의 자유 시점(Free-viewpoint) 뷰 합성 기술을 연구합니다.
-            </p>
-          </div>
-
-          {/* 주제 3: AR/VR 응용 */}
-          <div className="hm-area-card">
-            {/* 👇 수정된 부분 👇 */}
-            <div className="hm-area-thumb">
-              <img src="assets/project-ar.jpg" alt="Immersive Media & XR Systems" />
-            </div>
-            <h3 className="hm-area-title">Immersive Media &<br/>XR Systems</h3>
-            <p className="hm-area-desc">
-              가상과 현실을 잇는 지속 가능하고 몰입감 넘치는 메타버스 콘텐츠 처리 시스템 및 인간 중심의 상호작용 인터페이스를 연구합니다.
-            </p>
-          </div>
-
+          {researchAreas.map((area, index) => {
+            const publication = area.publicationId && (window.PUBLICATIONS || []).find(p => p.id === area.publicationId);
+            const areaImage = area.image || (publication && publication.image);
+            return (
+              <article className="hm-area-card" key={area.titleEn}>
+                <span className="hm-area-number im-mono">0{index + 1}</span>
+                <h3 className="hm-area-title">
+                  {area.title}
+                  <span className="hm-area-en" lang="en">{area.titleEn}</span>
+                </h3>
+                <p className="hm-area-desc">{area.description}</p>
+                <ul className="hm-area-topics">
+                  {area.topics.map(topic => <li key={topic}>{topic}</li>)}
+                </ul>
+                {(areaImage || area.images) && (
+                  <figure className="hm-area-figure">
+                    {area.images ? (
+                      <div className="hm-area-gallery">
+                        {area.images.map(image => (
+                            <img key={image.src} src={image.src} alt={image.alt} loading="lazy" width="400" height="399" />
+                        ))}
+                      </div>
+                    ) : publication ? (
+                    <a className="hm-area-thumb" href={publication.paper || 'publications.html'}
+                       aria-label={`${publication.title} 논문 보기`}>
+                      <img src={areaImage} alt={area.imageAlt} loading="lazy" width="800" height="400" />
+                    </a>
+                    ) : (
+                      <div className="hm-area-thumb">
+                        <img className={`hm-area-animation${area.fitImage ? ' hm-area-animation--fit' : ''}`} src={areaImage} alt={area.imageAlt} loading="lazy" width="480" height={area.fitImage ? 200 : 300} />
+                      </div>
+                    )}
+                    <figcaption className="hm-area-caption">{area.caption}</figcaption>
+                  </figure>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* Recruit */}
-      <section className="im-section" data-screen-label="Recruit">
-        <div className="hm-recruit">
-          <div>
-            <div className="hm-recruit-mono im-mono">■ Recruiting</div>
-            <h3 className="hm-recruit-title">
-              Looking for passionate <em>talents</em> to build<br/>
-              immersive media with us.
-            </h3>
-            <p className="hm-recruit-lead">
-              We welcome students interested in computer vision, 3D graphics,
-              VR/AR, and neural rendering. Applications are accepted year-round —
-              send your CV and research interests by email.
-            </p>
-            <a className="hm-recruit-cta" href="contact.html">How to apply <span>→</span></a>
-          </div>
-          <div className="hm-recruit-right">
-            <div className="hm-recruit-item"><span className="num im-mono">01</span><span>MS, PhD, and integrated MS/PhD candidates</span></div>
-            <div className="hm-recruit-item"><span className="num im-mono">02</span><span>Undergraduate interns (Vision · Graphics)</span></div>
-            <div className="hm-recruit-item"><span className="num im-mono">03</span><span>Visiting researchers and collaborators</span></div>
-          </div>
-        </div>
-      </section>
 
-      {/* About */}
-      <section className="im-section" data-screen-label="About">
-        <div className="im-section-head">
-          <span className="im-mono im-section-mono">§ 04 — About</span>
-          <h2 className="im-section-title">About the <em>lab</em></h2>
-          <a className="im-section-link" href="members.html">Meet the team →</a>
-        </div>
-        <div className="hm-about-block">
-          <div>
-            <blockquote className="hm-quote">
-              "Everything you can imagine<br/>is real."
-            </blockquote>
-            <div className="hm-quote-author">— Pablo Picasso</div>
-            <div className="hm-keyword-list">
-              {info.keywords.map((k, i) => <span key={i} className="hm-keyword">{k}</span>)}
-            </div>
-          </div>
-          <div className="hm-about-body">
-            <p>{info.aboutEn}</p>
-            <div className="hm-about-cta">
-              <a className="im-cta-ghost" href="research.html">Research areas</a>
-              <a className="im-cta-ghost" href="contact.html">Get in touch</a>
-            </div>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }

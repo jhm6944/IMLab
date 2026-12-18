@@ -3,7 +3,7 @@
 
 const { useEffect: h3d_useEffect, useRef: h3d_useRef } = React;
 
-function Hero3D({ style = 'points', accent = '#4a7fbc', bg = 'transparent', autoRotate = true, className = '' }) {
+function Hero3D({ style = 'points', accent = '#4a7fbc', bg = 'transparent', autoRotate = true, className = '', fill = false }) {
   const mountRef = h3d_useRef(null);
   const stateRef = h3d_useRef({ dragging: false, x: 0, y: 0, rx: 0, ry: 0, vrx: 0, vry: 0 });
 
@@ -14,7 +14,7 @@ function Hero3D({ style = 'points', accent = '#4a7fbc', bg = 'transparent', auto
     if (!mount) return;
 
     const w = mount.clientWidth;
-    const h = 340; 
+    const h = mount.clientHeight || 340;
 
     const scene = new THREE.Scene();
     if (bg !== 'transparent') scene.background = new THREE.Color(bg);
@@ -182,7 +182,7 @@ function Hero3D({ style = 'points', accent = '#4a7fbc', bg = 'transparent', auto
     // --- 리사이즈 처리 및 클린업 ---
     const onResize = () => {
       const nw = mount.clientWidth;
-      const nh = 340;
+      const nh = mount.clientHeight || 340;
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
@@ -202,10 +202,10 @@ function Hero3D({ style = 'points', accent = '#4a7fbc', bg = 'transparent', auto
       renderer.dispose();
       if (el.parentNode) el.parentNode.removeChild(el);
     };
-  }, [style, accent, bg, autoRotate]);
+  }, [style, accent, bg, autoRotate, fill]);
 
   return (
-    <div ref={mountRef} className={className} style={{ width: '100%', height: '340px', minHeight: '340px', maxHeight: '340px', touchAction: 'none' }} />
+    <div ref={mountRef} className={className} style={{ width: '100%', height: fill ? '100%' : '340px', position: fill ? 'absolute' : 'relative', inset: fill ? 0 : undefined, touchAction: 'none' }} />
   );
 }
 

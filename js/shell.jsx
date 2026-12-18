@@ -165,7 +165,7 @@ function Nav({ active = 'home' }) {
           <span className="im-brand-mark"><LabMark /></span>
           <div>
             <div className="im-brand-name">Immersive Media Lab</div>
-            <div className="im-brand-sub">IMMEDIA · SeoulTech</div>
+            <div className="im-brand-sub">IMMEDIA</div>
           </div>
         </a>
         <div className="im-nav-list">
@@ -180,8 +180,8 @@ function Nav({ active = 'home' }) {
           ))}
         </div>
         <div className="im-nav-right">
-          <span className="aff">{info.affiliationEn}</span>
-          <span className="dept">{info.departmentEn}</span>
+          <span className="aff">{info.affiliation}</span>
+          <span className="dept">{info.department}</span>
         </div>
       </div>
     </nav>
@@ -194,41 +194,36 @@ function Footer() {
     <footer className="im-section im-footer">
       <div className="im-footer-grid">
         <div className="im-footer-brand">
-          <h4>Immersive Media Lab</h4>
+          <h4>{info.nameKo}</h4>
           <div className="aff">
-            {info.affiliationEn}<br />
-            {info.departmentEn}<br />
-            232 Gongneung-ro, Nowon-gu, Seoul, Korea
+            {info.affiliation} {info.department}<br />
+            서울특별시 노원구 공릉로 232
           </div>
         </div>
         <div className="im-footer-col">
-          <h5>Explore</h5>
+          <h5>연구 활동</h5>
           <ul>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="publications.html">Publications</a></li>
-            <li><a href="news.html">News</a></li>
+            <li><a href="research.html">연구과제</a></li>
+            <li><a href="publications.html">연구성과</a></li>
+            <li><a href="news.html">연구실 소식</a></li>
           </ul>
         </div>
         <div className="im-footer-col">
-          <h5>Lab</h5>
+          <h5>연구실 안내</h5>
           <ul>
-            <li><a href="members.html">Members</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="contact.html">Join us</a></li>
+            <li><a href="members.html">구성원</a></li>
+            <li><a href="contact.html">연구실 지원·문의</a></li>
           </ul>
         </div>
         <div className="im-footer-col">
-          <h5>Contact</h5>
+          <h5>연락처</h5>
           <ul>
             <li><a href={`mailto:${info.email}`}>{info.email}</a></li>
-            <li><a>@immedia_lab</a></li>
-            <li><a>GitHub</a></li>
           </ul>
         </div>
       </div>
       <div className="im-footer-bottom">
-        <span>© 2026 Immersive Media Lab · {info.affiliationEn}</span>
-        <span className="im-mono">Last updated · 2026.07</span>
+        <span>© 2026 IMMEDIA</span>
       </div>
     </footer>
   );

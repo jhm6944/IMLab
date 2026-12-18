@@ -1,6 +1,6 @@
 # Immersive Media Lab (IMMEDIA)
 
-서울과학기술대학교 스마트ICT융합공학과 **실감미디어연구실 (Immersive Media Lab, IMMEDIA)**의 공식 홈페이지 소스 코드 저장소입니다. 
+서울과학기술대학교 ICT융합공학과 **실감미디어연구실 (Immersive Media Lab, IMMEDIA)**의 공식 홈페이지 소스 코드 저장소입니다.
 
 🌐 **Website:** [https://jhm6944.github.io/IMLab/](https://jhm6944.github.io/IMLab/)
 
